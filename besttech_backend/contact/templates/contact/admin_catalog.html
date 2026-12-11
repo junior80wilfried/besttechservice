@@ -1,0 +1,19 @@
+{% extends "contact/admin_base.html" %}
+{% block title %}Catalogue | Administration{% endblock %}
+{% block content %}
+<section class="portal-welcome">
+  <div><h1>Formations et sessions</h1><p>Consultez le catalogue actif et les rentrées configurées.</p></div>
+  <a class="portal-button" href="{% url 'admin:contact_trainingprogram_changelist' %}">Gérer dans Django Admin</a>
+</section>
+<section class="admin-catalog-grid">
+  {% for program in programs %}
+  <article class="portal-detail-card admin-info-card">
+    <div class="admin-card-heading"><h2>{{ program.title }}</h2>{% if program.is_active %}<span class="portal-status accepted">Active</span>{% endif %}</div>
+    <p class="portal-muted">{{ program.category }} — {{ program.get_level_display }} — {{ program.get_modality_display }}</p>
+    {% for session in program.sessions.all %}
+      <p><strong>{{ session.label }}</strong><br>{{ session.start_date|date:"d/m/Y"|default:"Rentrée à confirmer" }} — {{ session.application_deadline|date:"d/m/Y"|default:"Clôture à confirmer" }}<br><span class="portal-status">{{ session.get_status_display }}</span></p>
+    {% empty %}<p class="portal-muted">Aucune session configurée.</p>{% endfor %}
+  </article>
+  {% empty %}<div class="portal-empty">Aucune formation configurée.</div>{% endfor %}
+</section>
+{% endblock %}

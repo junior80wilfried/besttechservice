@@ -1,0 +1,16 @@
+{% extends "contact/portal_base.html" %}
+{% block title %}Nouvelle candidature | BestTech{% endblock %}
+{% block content %}
+<section class="portal-detail-card" style="max-width:760px;margin:auto;padding:28px">
+  <span class="eyebrow">PRÉ-CANDIDATURE</span>
+  <h1>Présentez votre projet.</h1>
+  <p>Après dépôt, votre dossier apparaît dans votre tableau de bord avec son statut.</p>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="portal-button" name="action" value="submit" type="submit">Envoyer ma candidature</button>
+    <button class="portal-button secondary" name="action" value="draft" type="submit">Enregistrer le brouillon</button>
+  </form>
+  <p class="auth-actions"><a class="text-link" href="{% url 'portail-candidatures' %}">Retour aux candidatures</a></p>
+</section>
+{% endblock %}

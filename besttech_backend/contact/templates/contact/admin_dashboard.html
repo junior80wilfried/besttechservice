@@ -1,0 +1,57 @@
+{% extends "contact/admin_base.html" %}
+{% block title %}Tableau de bord | Administration BestTech{% endblock %}
+{% block content %}
+<section class="portal-welcome">
+  <div>
+    <h1>Administration BestTech</h1>
+    <p>Vue opérationnelle des candidatures, demandes de contact, formations et entretiens.</p>
+  </div>
+  <a class="portal-button" href="{% url 'admin-candidatures' %}">Gérer les candidatures</a>
+</section>
+
+<section class="admin-stat-grid" aria-label="Indicateurs">
+  <article><span>Candidatures</span><strong>{{ application_count }}</strong><small>{{ active_count }} dossiers actifs</small></article>
+  <article><span>À examiner</span><strong>{{ submitted_count }}</strong><small>nouveaux dossiers reçus</small></article>
+  <article><span>Acceptées</span><strong>{{ accepted_count }}</strong><small>décisions positives</small></article>
+  <article><span>Contacts</span><strong>{{ contact_count }}</strong><small>{{ new_contact_count }} nouvelles demandes</small></article>
+  <article><span>Formations</span><strong>{{ program_count }}</strong><small>formations actives</small></article>
+  <article><span>Entretiens</span><strong>{{ interview_count }}</strong><small>entretiens programmés</small></article>
+</section>
+
+<section class="admin-content-grid">
+  <article class="portal-table-card">
+    <div class="admin-card-heading"><h2>Candidatures récentes</h2><a href="{% url 'admin-candidatures' %}">Tout voir</a></div>
+    {% if recent_applications %}
+    <table class="portal-table">
+      <thead><tr><th>Candidat</th><th>Formation</th><th>Statut</th><th>Mise à jour</th><th></th></tr></thead>
+      <tbody>
+      {% for application in recent_applications %}
+        <tr>
+          <td><strong>{{ application.user.get_full_name|default:application.user.username }}</strong></td>
+          <td>{{ application.get_course_display }}</td>
+          <td><span class="portal-status {{ application.status }}">{{ application.get_status_display }}</span></td>
+          <td>{{ application.updated_at|date:"d/m/Y H:i" }}</td>
+          <td><a class="admin-row-link" href="{% url 'admin-candidature-detail' application.pk %}">Ouvrir</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<div class="portal-empty">Aucune candidature pour le moment.</div>{% endif %}
+  </article>
+
+  <aside class="portal-info-panel admin-side-panel">
+    <h2>Prochains entretiens</h2>
+    {% if upcoming_interviews %}
+    <div class="admin-list">
+      {% for interview in upcoming_interviews %}
+      <article>
+        <strong>{{ interview.application.user.get_full_name|default:interview.application.user.username }}</strong>
+        <span>{{ interview.scheduled_at|date:"d/m/Y à H:i" }}</span>
+        <small>{{ interview.get_modality_display }}</small>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}<p class="portal-muted">Aucun entretien programmé.</p>{% endif %}
+  </aside>
+</section>
+{% endblock %}

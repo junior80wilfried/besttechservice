@@ -1,0 +1,74 @@
+{% extends "contact/portal_base.html" %}
+{% load static %}
+{% block title %}Accueil | Mon espace BestTech{% endblock %}
+{% block content %}
+<section class="portal-welcome">
+  <div>
+    <h1>Bienvenue, {{ user.first_name|default:user.username }}.</h1>
+    <p>Choisissez une formation pour commencer votre candidature. Vous pouvez enregistrer votre dossier et le reprendre à tout moment.</p>
+  </div>
+  <a class="portal-button" href="{% url 'portail-formations' %}">Voir les formations ouvertes</a>
+</section>
+
+<section>
+  <div class="portal-section-heading">
+    <h2>Formations disponibles</h2>
+    <a href="{% url 'portail-formations' %}">Voir toutes les formations</a>
+  </div>
+  {% if open_sessions %}
+  <div class="formation-cards">
+    {% for session in open_sessions|slice:":3" %}
+    <article class="formation-card">
+      {% if session.application_deadline %}
+      <div class="formation-cover" {% if session.program.cover %}style="background-image:url('{{ session.program.cover.url }}')"{% endif %}></div>
+      {% else %}
+      <div class="formation-cover" {% if session.program.cover %}style="background-image:url('{{ session.program.cover.url }}')"{% endif %}></div>
+      {% endif %}
+      <div class="formation-card-body">
+        <span class="formation-category">{{ session.program.category|default:"Formation" }}</span>
+        <h3>{{ session.program.title }}</h3>
+        <div class="formation-dates">
+          {% if session.start_date %}
+          <div class="formation-date-row"><span>Rentrée</span><strong>{{ session.start_date|date:"d/m/Y" }}</strong></div>
+          {% else %}
+          <div class="formation-date-row"><span>Rentrée</span><strong>À confirmer</strong></div>
+          {% endif %}
+          {% if session.application_deadline %}
+          <div class="formation-date-row"><span>Clôture</span><strong>{{ session.application_deadline|date:"d/m/Y" }}</strong></div>
+          {% endif %}
+        </div>
+        <div class="formation-card-footer">
+          <span class="closing-badge {% if 'ouverte' in session.closing_badge or 'ouvrir' in session.closing_badge %}open{% endif %}">{{ session.closing_badge }}</span>
+          <a class="formation-arrow" href="{% url 'candidature-nouvelle' %}?cours={{ session.program.key }}&amp;session={{ session.pk }}" aria-label="Candidater à {{ session.program.title }}">→</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="portal-empty" style="border:1px solid rgba(255,255,255,.08);border-radius:14px;background:var(--portal-card)">
+    Aucune session ouverte pour le moment.
+  </div>
+  {% endif %}
+</section>
+
+<section class="portal-bottom-grid">
+  <article class="portal-info-panel">
+    <h2>Comment ça se passe ?</h2>
+    <div class="portal-steps">
+      <div class="portal-step"><span class="portal-step-number">1</span><p>Choisissez une formation et sa rentrée.</p></div>
+      <div class="portal-step"><span class="portal-step-number">2</span><p>Remplissez votre dossier et créez votre espace candidat.</p></div>
+      <div class="portal-step"><span class="portal-step-number">3</span><p>Suivez chaque étape jusqu’à la décision.</p></div>
+    </div>
+  </article>
+  <aside class="portal-help-panel">
+    <h2>Besoin d’aide ?</h2>
+    <p style="margin:-8px 0 14px;color:#bce7dc;font-size:12px">Notre équipe vous accompagne pendant votre candidature.</p>
+    <div class="help-options">
+      <a class="help-option" href="{% url 'messagerie' %}"><span><strong>Écrire à l’équipe d’admission</strong><span>Messagerie du portail</span></span><span>→</span></a>
+      <a class="help-option" href="https://wa.me/237681285318" target="_blank" rel="noopener"><span><strong>Contacter BestTech sur WhatsApp</strong><span>+237 681 28 53 18</span></span><span>↗</span></a>
+      <a class="help-option" href="/static/site/contact.html"><span><strong>Envoyer un email</strong><span>Contacter BestTech</span></span><span>→</span></a>
+    </div>
+  </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mon espace | BestTech{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'site/portal.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="portal-body">
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <a class="portal-brand" href="/" aria-label="BestTech, accueil"><img src="{% static 'site/files (1)/logo-header.png' %}" alt="BestTech IT"></a>
+      <button class="portal-menu-button" id="portal-menu-button" type="button" aria-expanded="false" aria-controls="portal-nav" aria-label="Ouvrir la navigation">☰</button>
+      <nav class="portal-nav" id="portal-nav" aria-label="Navigation du portail candidat">
+        <a href="{% url 'tableau-de-bord' %}" {% if request.resolver_match.url_name == 'tableau-de-bord' %}class="is-active" aria-current="page"{% endif %}>Accueil</a>
+        <a href="{% url 'portail-candidatures' %}" {% if 'candidature' in request.resolver_match.url_name or 'portail-candidatures' in request.resolver_match.url_name %}class="is-active" aria-current="page"{% endif %}>Candidatures</a>
+        <a href="{% url 'portail-formations' %}" {% if 'formations' in request.resolver_match.url_name %}class="is-active" aria-current="page"{% endif %}>Formations</a>
+        <a href="{% url 'portail-entretiens' %}" {% if request.resolver_match.url_name == 'portail-entretiens' %}class="is-active" aria-current="page"{% endif %}>Entretiens</a>
+        <a href="{% url 'messagerie' %}" {% if 'messagerie' in request.resolver_match.url_name %}class="is-active" aria-current="page"{% endif %}>Messagerie</a>
+      </nav>
+      <div class="portal-actions">
+        <a class="portal-icon-link" href="{% url 'notifications' %}" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          {% if unread_notifications %}<span class="portal-badge">{{ unread_notifications }}</span>{% endif %}
+        </a>
+        <button class="portal-profile-link" id="portal-profile-button" type="button" aria-expanded="false" aria-controls="portal-profile-menu" aria-label="Menu du profil">{{ user.first_name|first|default:user.username|first|upper }}</button>
+      </div>
+      <div class="portal-profile-menu" id="portal-profile-menu">
+        <a href="{% url 'profil-candidat' %}">Mon profil</a>
+        <a href="{% url 'profil-candidat' %}">Paramètres</a>
+        <form method="post" action="{% url 'deconnexion' %}">{% csrf_token %}<button type="submit">Se déconnecter</button></form>
+      </div>
+    </header>
+    <main class="portal-main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script>
+    const menuButton=document.getElementById("portal-menu-button");
+    const nav=document.getElementById("portal-nav");
+    const profileButton=document.getElementById("portal-profile-button");
+    const profileMenu=document.getElementById("portal-profile-menu");
+    if(menuButton&&nav){menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("is-open");menuButton.setAttribute("aria-expanded",String(open));});}
+    if(profileButton&&profileMenu){profileButton.addEventListener("click",()=>{const open=profileMenu.classList.toggle("is-open");profileButton.setAttribute("aria-expanded",String(open));});}
+    document.addEventListener("keydown",(event)=>{if(event.key==="Escape"){nav?.classList.remove("is-open");profileMenu?.classList.remove("is-open");menuButton?.setAttribute("aria-expanded","false");profileButton?.setAttribute("aria-expanded","false");}});
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

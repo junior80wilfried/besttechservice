@@ -1,0 +1,6 @@
+{% extends "contact/portal_base.html" %}
+{% block title %}Notifications | Mon espace BestTech{% endblock %}
+{% block content %}
+<section class="portal-welcome"><div><h1>Notifications</h1><p>Suivez les changements de statut et les demandes de l’équipe.</p></div><form method="post">{% csrf_token %}<button class="portal-button secondary" type="submit">Tout marquer comme lu</button></form></section>
+<div class="portal-detail-card">{% for item in notifications %}<article style="display:flex;gap:12px;padding:16px;border-bottom:1px solid rgba(255,255,255,.07);{% if not item.is_read %}background:rgba(148,101,232,.07){% endif %}"><span class="portal-status">{{ item.get_type_display }}</span><div>{% if item.link %}<a href="{{ item.link }}" style="color:#fff;text-decoration:none"><strong>{{ item.title }}</strong></a>{% else %}<strong>{{ item.title }}</strong>{% endif %}<p style="margin:5px 0 0;color:var(--portal-muted);font-size:12px">{{ item.body|default:"" }}</p><small style="color:var(--portal-muted)">{{ item.created_at|date:"d/m/Y H:i" }}</small></div></article>{% empty %}<div class="portal-empty">Aucune notification.</div>{% endfor %}</div>
+{% endblock %}

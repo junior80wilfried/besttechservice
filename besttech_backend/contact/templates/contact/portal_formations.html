@@ -1,0 +1,30 @@
+{% extends "contact/portal_base.html" %}
+{% block title %}Formations | Mon espace BestTech{% endblock %}
+{% block content %}
+<section class="portal-welcome"><div><h1>Formations disponibles</h1><p>Consultez les programmes et sessions configurés par BestTech.</p></div></section>
+<form class="portal-filters" method="get">
+  <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Rechercher une formation" aria-label="Rechercher">
+  <select name="categorie" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option>{% for category in categories %}<option value="{{ category }}" {% if request.GET.categorie == category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select>
+  <select name="niveau" aria-label="Filtrer par niveau"><option value="">Tous les niveaux</option>{% for value,label in levels %}<option value="{{ value }}" {% if request.GET.niveau == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <select name="modalite" aria-label="Filtrer par modalité"><option value="">Toutes les modalités</option>{% for value,label in modalities %}<option value="{{ value }}" {% if request.GET.modalite == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <button class="portal-button" type="submit">Filtrer</button>
+</form>
+{% if programs %}
+<div class="formation-cards">
+  {% for program in programs %}
+  <article class="formation-card">
+    <div class="formation-cover" {% if program.cover %}style="background-image:url('{{ program.cover.url }}')"{% endif %}></div>
+    <div class="formation-card-body">
+      <span class="formation-category">{{ program.category }}</span>
+      <h3>{{ program.title }}</h3>
+      <p style="color:var(--portal-muted);font-size:12px">{{ program.description|truncatewords:20 }}</p>
+      <div class="formation-dates"><div class="formation-date-row"><span>Niveau</span><strong>{{ program.get_level_display }}</strong></div><div class="formation-date-row"><span>Modalité</span><strong>{{ program.get_modality_display }}</strong></div></div>
+      <div class="formation-card-footer"><span class="closing-badge open">{{ program.sessions.count }} session(s)</span><a class="formation-arrow" href="{% url 'candidature-nouvelle' %}?cours={{ program.key }}" aria-label="Candidater à {{ program.title }}">→</a></div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="portal-empty portal-table-card">Aucune formation ne correspond aux filtres ou n’est encore configurée.</div>
+{% endif %}
+{% endblock %}

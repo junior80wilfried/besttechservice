@@ -1,0 +1,21 @@
+{% extends "contact/admin_base.html" %}
+{% block title %}Demandes de contact | Administration{% endblock %}
+{% block content %}
+<section class="portal-welcome"><div><h1>Demandes de contact</h1><p>Suivi des demandes reçues depuis le site public.</p></div></section>
+<form class="portal-filters" method="get">
+  <select name="statut" aria-label="Filtrer par statut">
+    <option value="">Tous les statuts</option>
+    {% for value,label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button class="portal-button" type="submit">Filtrer</button>
+</form>
+<section class="portal-table-card">
+  {% if contacts %}
+  <table class="portal-table"><thead><tr><th>Reçue le</th><th>Nom</th><th>Entreprise</th><th>Besoin</th><th>Contact</th><th>Statut</th></tr></thead><tbody>
+  {% for contact in contacts %}
+  <tr><td>{{ contact.created_at|date:"d/m/Y H:i" }}</td><td><strong>{{ contact.name }}</strong></td><td>{{ contact.company }}</td><td>{{ contact.get_need_display }}</td><td>{{ contact.email|default:contact.phone }}</td><td><span class="portal-status {{ contact.status }}">{{ contact.get_status_display }}</span></td></tr>
+  {% endfor %}
+  </tbody></table>
+  {% else %}<div class="portal-empty">Aucune demande ne correspond à ce filtre.</div>{% endif %}
+</section>
+{% endblock %}

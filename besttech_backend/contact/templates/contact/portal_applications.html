@@ -1,0 +1,7 @@
+{% extends "contact/portal_base.html" %}
+{% block title %}Candidatures | Mon espace BestTech{% endblock %}
+{% block content %}
+<section class="portal-welcome"><div><h1>Mes candidatures</h1><p>Consultez vos dossiers, reprenez vos brouillons et suivez les décisions.</p></div><a class="portal-button" href="{% url 'candidature-nouvelle' %}">Nouvelle candidature</a></section>
+<form class="portal-filters" method="get"><select name="statut" aria-label="Filtrer par statut"><option value="">Tous les statuts</option>{% for value,label in statuses %}<option value="{{ value }}" {% if request.GET.statut == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="portal-button secondary" type="submit">Filtrer</button></form>
+<div class="portal-table-card">{% if applications %}<table class="portal-table"><thead><tr><th>Formation</th><th>Session</th><th>Déposée le</th><th>Statut</th><th></th></tr></thead><tbody>{% for application in applications %}<tr><td>{{ application.get_course_display }}</td><td>{{ application.session.label|default:"À confirmer" }}</td><td>{{ application.created_at|date:"d/m/Y" }}</td><td><span class="portal-status {% if application.status == 'accepted' %}accepted{% elif application.status == 'rejected' %}rejected{% endif %}">{{ application.get_status_display }}</span></td><td><a class="portal-button secondary" href="{% url 'candidature-detail' application.pk %}">Voir</a></td></tr>{% endfor %}</tbody></table>{% else %}<div class="portal-empty">Aucune candidature à afficher.</div>{% endif %}</div>
+{% endblock %}

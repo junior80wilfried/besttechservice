@@ -1,0 +1,36 @@
+{% extends "contact/admin_base.html" %}
+{% block title %}Candidatures | Administration{% endblock %}
+{% block content %}
+<section class="portal-welcome">
+  <div><h1>Candidatures</h1><p>Consultez, filtrez et suivez tous les dossiers candidats.</p></div>
+</section>
+<form class="portal-filters" method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="Nom, e-mail ou téléphone">
+  <select name="statut" aria-label="Filtrer par statut">
+    <option value="">Tous les statuts</option>
+    {% for value,label in statuses %}
+    <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button class="portal-button" type="submit">Filtrer</button>
+</form>
+<section class="portal-table-card">
+  {% if applications %}
+  <table class="portal-table">
+    <thead><tr><th>Candidat</th><th>Formation</th><th>Session</th><th>Statut</th><th>Reçu le</th><th></th></tr></thead>
+    <tbody>
+    {% for application in applications %}
+    <tr>
+      <td><strong>{{ application.user.get_full_name|default:application.user.username }}</strong><br><small>{{ application.user.email }}</small></td>
+      <td>{{ application.get_course_display }}</td>
+      <td>{{ application.session|default:"Non définie" }}</td>
+      <td><span class="portal-status {{ application.status }}">{{ application.get_status_display }}</span></td>
+      <td>{{ application.created_at|date:"d/m/Y H:i" }}</td>
+      <td><a class="admin-row-link" href="{% url 'admin-candidature-detail' application.pk %}">Ouvrir</a></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<div class="portal-empty">Aucune candidature ne correspond à ce filtre.</div>{% endif %}
+</section>
+{% endblock %}

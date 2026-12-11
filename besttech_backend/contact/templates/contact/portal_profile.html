@@ -1,0 +1,8 @@
+{% extends "contact/portal_base.html" %}
+{% block title %}Mon profil | BestTech{% endblock %}
+{% block content %}
+<section class="portal-welcome"><div><h1>Mon profil</h1><p>Mettez à jour vos informations personnelles, académiques et professionnelles.</p></div></section>
+<section class="portal-detail-card" style="max-width:760px;padding:28px">
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="portal-button" type="submit">Enregistrer mon profil</button></form>
+</section>
+{% endblock %}

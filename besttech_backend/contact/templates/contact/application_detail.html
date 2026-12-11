@@ -1,0 +1,22 @@
+{% extends "contact/portal_base.html" %}
+{% block title %}Suivi candidature | BestTech{% endblock %}
+{% block content %}
+<section class="portal-detail-card" style="max-width:760px;margin:auto;padding:28px">
+  <span class="eyebrow">DOSSIER {{ application.pk|stringformat:"03d" }}</span>
+  <h1>{{ application.get_course_display }}</h1>
+  <p><strong>Statut :</strong> {{ application.get_status_display }}</p>
+  <dl class="course-meta">
+    <div><dt>Déposée le</dt><dd>{{ application.created_at|date:"d/m/Y à H:i" }}</dd></div>
+    <div><dt>Niveau</dt><dd>{{ application.level }}</dd></div>
+    <div><dt>Téléphone</dt><dd>{{ application.phone }}</dd></div>
+  </dl>
+  <h2>Votre motivation</h2>
+  <p>{{ application.motivation|linebreaksbr }}</p>
+  <div class="auth-actions">
+    {% if application.status == 'draft' %}
+    <a class="portal-button" href="{% url 'candidature-modifier' application.pk %}">Reprendre le brouillon</a>
+    {% endif %}
+    <a class="button" href="{% url 'tableau-de-bord' %}">Retour au tableau de bord</a>
+  </div>
+</section>
+{% endblock %}

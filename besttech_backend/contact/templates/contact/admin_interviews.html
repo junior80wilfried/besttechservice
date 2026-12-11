@@ -1,0 +1,21 @@
+{% extends "contact/admin_base.html" %}
+{% block title %}Entretiens | Administration{% endblock %}
+{% block content %}
+<section class="portal-welcome"><div><h1>Entretiens</h1><p>Calendrier des convocations et validations.</p></div></section>
+<form class="portal-filters" method="get">
+  <select name="statut" aria-label="Filtrer par statut">
+    <option value="">Tous les statuts</option>
+    {% for value,label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button class="portal-button" type="submit">Filtrer</button>
+</form>
+<section class="portal-table-card">
+  {% if interviews %}
+  <table class="portal-table"><thead><tr><th>Date</th><th>Candidat</th><th>Modalité</th><th>Lieu ou lien</th><th>Statut</th><th></th></tr></thead><tbody>
+  {% for interview in interviews %}
+  <tr><td>{{ interview.scheduled_at|date:"d/m/Y H:i" }}</td><td><strong>{{ interview.application.user.get_full_name|default:interview.application.user.username }}</strong></td><td>{{ interview.get_modality_display }}</td><td>{{ interview.location|default:"À confirmer" }}</td><td><span class="portal-status">{{ interview.get_status_display }}</span></td><td><a class="admin-row-link" href="{% url 'admin-candidature-detail' interview.application.pk %}">Dossier</a></td></tr>
+  {% endfor %}
+  </tbody></table>
+  {% else %}<div class="portal-empty">Aucun entretien ne correspond à ce filtre.</div>{% endif %}
+</section>
+{% endblock %}

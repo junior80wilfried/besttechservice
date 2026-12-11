@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Administration | BestTech{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'site/portal.css' %}">
+</head>
+<body class="portal-body admin-interface">
+  <div class="portal-shell">
+    <header class="portal-topbar">
+      <a class="portal-brand" href="{% url 'admin-portal' %}" aria-label="Tableau de bord administrateur">
+        <img src="{% static 'site/files (1)/logo-header.png' %}" alt="BestTech IT">
+      </a>
+      <button class="portal-menu-button" id="portal-menu-button" type="button" aria-expanded="false" aria-controls="admin-nav" aria-label="Ouvrir la navigation">☰</button>
+      <nav class="portal-nav" id="admin-nav" aria-label="Navigation administration">
+        <a href="{% url 'admin-portal' %}" {% if request.resolver_match.url_name == 'admin-portal' %}class="is-active" aria-current="page"{% endif %}>Vue générale</a>
+        <a href="{% url 'admin-candidatures' %}" {% if 'candidature' in request.resolver_match.url_name %}class="is-active" aria-current="page"{% endif %}>Candidatures</a>
+        <a href="{% url 'admin-contacts' %}" {% if request.resolver_match.url_name == 'admin-contacts' %}class="is-active" aria-current="page"{% endif %}>Contacts</a>
+        <a href="{% url 'admin-catalogue' %}" {% if request.resolver_match.url_name == 'admin-catalogue' %}class="is-active" aria-current="page"{% endif %}>Catalogue</a>
+        <a href="{% url 'admin-entretiens' %}" {% if request.resolver_match.url_name == 'admin-entretiens' %}class="is-active" aria-current="page"{% endif %}>Entretiens</a>
+        <a href="{% url 'admin:index' %}">Django Admin</a>
+      </nav>
+      <div class="portal-actions">
+        <span class="portal-profile-link" aria-label="Compte administrateur">{{ user.first_name|first|default:user.username|first|upper }}</span>
+      </div>
+    </header>
+    <main class="portal-main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script>
+    const menuButton=document.getElementById("portal-menu-button");
+    const nav=document.getElementById("admin-nav");
+    if(menuButton&&nav){menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("is-open");menuButton.setAttribute("aria-expanded",String(open));});}
+  </script>
+</body>
+</html>

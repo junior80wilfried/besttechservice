@@ -1,0 +1,8 @@
+{% extends "contact/base.html" %}
+{% block title %}Déconnexion | BestTech{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>Quitter votre espace ?</h1>
+  <form method="post">{% csrf_token %}<button class="button" type="submit">Confirmer la déconnexion</button></form>
+</section>
+{% endblock %}

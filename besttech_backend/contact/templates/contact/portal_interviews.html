@@ -1,0 +1,6 @@
+{% extends "contact/portal_base.html" %}
+{% block title %}Entretiens | Mon espace BestTech{% endblock %}
+{% block content %}
+<section class="portal-welcome"><div><h1>Mes entretiens</h1><p>Retrouvez vos convocations et informations de rendez-vous.</p></div></section>
+<div class="portal-table-card">{% if interviews %}<table class="portal-table"><thead><tr><th>Formation</th><th>Date</th><th>Modalité</th><th>Lieu ou lien</th><th>Statut</th></tr></thead><tbody>{% for interview in interviews %}<tr><td>{{ interview.application.get_course_display }}</td><td>{{ interview.scheduled_at|date:"d/m/Y H:i" }}</td><td>{{ interview.get_modality_display }}</td><td>{{ interview.location|default:"À confirmer" }}</td><td><span class="portal-status">{{ interview.get_status_display }}</span></td></tr>{% endfor %}</tbody></table>{% else %}<div class="portal-empty">Aucun entretien n’est actuellement programmé.</div>{% endif %}</div>
+{% endblock %}

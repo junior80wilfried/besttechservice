@@ -1,0 +1,41 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BestTech{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'site/page.css' %}">
+  <link rel="stylesheet" href="{% static 'site/extras.css' %}">
+  {% block extra_head %}{% endblock %}
+  <style>
+    .auth-page{min-height:100vh;padding:112px 20px 64px;background:var(--bg)}
+    .auth-shell{width:min(680px,100%);margin-inline:auto}
+    .auth-card{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-card);padding:32px}
+    .auth-card h1{font-size:clamp(32px,6vw,52px)}
+    .auth-card form p{display:grid;gap:7px;margin:0 0 16px}
+    .auth-card input,.auth-card select,.auth-card textarea{width:100%;min-height:48px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-raised);color:var(--text);padding:10px 12px}
+    .auth-card textarea{min-height:140px}
+    .auth-card .errorlist{margin:0 0 8px;padding:0;list-style:none;color:#ffb4b4;font-size:.9rem}
+    .auth-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .auth-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+    .auth-header img{width:120px}
+    .auth-error{border:1px solid #ff8d8d;border-radius:var(--radius-sm);padding:12px;color:#ffd0d0;background:rgb(255 80 80 / 10%)}
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-shell">
+      <div class="auth-header">
+        <a href="/" aria-label="BestTech, accueil"><img src="{% static 'site/files (1)/logo-header.png' %}" alt="BestTech IT"></a>
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'deconnexion' %}">{% csrf_token %}<button class="button button--outline" type="submit">Se déconnecter</button></form>
+        {% else %}
+        <a class="button button--outline" href="{% url 'connexion' %}">Se connecter</a>
+        {% endif %}
+      </div>
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</body>
+</html>

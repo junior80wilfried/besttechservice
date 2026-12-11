@@ -1,0 +1,45 @@
+{% extends "contact/admin_base.html" %}
+{% block title %}Dossier {{ application.pk }} | Administration{% endblock %}
+{% block content %}
+<section class="portal-welcome">
+  <div><h1>{{ application.user.get_full_name|default:application.user.username }}</h1><p>Dossier {{ application.pk }} — {{ application.get_course_display }}</p></div>
+  <a class="portal-button secondary" href="{% url 'admin-candidatures' %}">Retour aux candidatures</a>
+</section>
+<section class="admin-detail-grid">
+  <article class="portal-detail-card admin-form-card">
+    <h2>Suivi du dossier</h2>
+    <form method="post">
+      {% csrf_token %}
+      <p><label for="status">Statut</label><select id="status" name="status">
+        {% for value,label in statuses %}<option value="{{ value }}" {% if application.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select></p>
+      <p><label for="internal_note">Note interne</label><textarea id="internal_note" name="internal_note">{{ application.internal_note }}</textarea></p>
+      <button class="portal-button" type="submit">Enregistrer le dossier</button>
+    </form>
+  </article>
+  <article class="portal-detail-card admin-info-card">
+    <h2>Informations candidat</h2>
+    <dl>
+      <dt>E-mail</dt><dd>{{ application.user.email|default:"Non renseigné" }}</dd>
+      <dt>Téléphone</dt><dd>{{ application.phone|default:"Non renseigné" }}</dd>
+      <dt>Organisation</dt><dd>{{ application.organization|default:"Non renseignée" }}</dd>
+      <dt>Niveau</dt><dd>{{ application.level|default:"Non renseigné" }}</dd>
+      <dt>Session</dt><dd>{{ application.session|default:"Non définie" }}</dd>
+    </dl>
+    <h3>Motivation</h3>
+    <p>{{ application.motivation|linebreaksbr }}</p>
+  </article>
+  <article class="portal-detail-card admin-info-card">
+    <h2>Documents</h2>
+    {% if application.cv %}<p><a href="{{ application.cv.url }}" target="_blank" rel="noopener">Voir le CV</a></p>{% endif %}
+    {% if application.diploma %}<p><a href="{{ application.diploma.url }}" target="_blank" rel="noopener">Voir le diplôme</a></p>{% endif %}
+    {% for document in documents %}<p><a href="{{ document.file.url }}" target="_blank" rel="noopener">{{ document.name }}</a>{% if document.required %} — requis{% endif %}</p>{% empty %}<p class="portal-muted">Aucun document complémentaire.</p>{% endfor %}
+  </article>
+  <article class="portal-detail-card admin-info-card">
+    <h2>Entretiens</h2>
+    {% for interview in interviews %}
+      <p><strong>{{ interview.scheduled_at|date:"d/m/Y à H:i" }}</strong><br>{{ interview.get_modality_display }} — {{ interview.get_status_display }}</p>
+    {% empty %}<p class="portal-muted">Aucun entretien enregistré.</p>{% endfor %}
+  </article>
+</section>
+{% endblock %}
